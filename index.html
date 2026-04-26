@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f0e7">
+<meta name="description" content="The complete Number Squarez puzzle collection">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="games/numberSquarez6/icon192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="games/numberSquarez6/icon192.png">
+<link rel="stylesheet" href="styles.css?v=15">
+<title>Number Squarez</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="icon-btn" id="back-home" title="Back to menu" aria-label="Back to menu">Home</button>
+      <div>
+        <div class="kicker">Number Squarez</div>
+        <h1>Number Squarez</h1>
+      </div>
+      <div class="top-actions">
+        <button class="toggle-btn" id="theme-toggle" title="Toggle light and dark mode" aria-label="Toggle light and dark mode">Dark</button>
+        <button class="toggle-btn" id="sound-toggle" title="Toggle sound" aria-label="Toggle sound">Sound On</button>
+        <div class="points-pill" title="Spend Star Points to unlock more games">
+          <span>Star Points</span>
+          <strong id="star-bank">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main id="hub-view" class="view active">
+      <section id="menu-screen" class="menu-screen">
+        <div class="menu-copy">
+          <p class="eyebrow">12 number logic games</p>
+          <h2>Number Squarez</h2>
+        </div>
+        <div class="mode-menu" aria-label="Game modes">
+          <button class="mode-choice primary-choice" data-menu-mode="games">
+            <span class="choice-label">Free Play</span>
+            <strong>Pick any unlocked game</strong>
+            <small>Earn Star Points and choose what opens next.</small>
+          </button>
+          <button class="mode-choice" data-menu-mode="challenge">
+            <span class="choice-label">Challenge Mode</span>
+            <strong>20 progressive levels</strong>
+            <small>A rotating route through the full puzzle catalogue.</small>
+          </button>
+          <button class="mode-choice" data-menu-mode="time">
+            <span class="choice-label">Time Challenge</span>
+            <strong>10 minutes on the clock</strong>
+            <small>Gain two seconds for each tile placement.</small>
+          </button>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Hub sections">
+        <button class="tab active" data-tab="games">Free Play</button>
+        <button class="tab" data-tab="challenge">Challenge</button>
+        <button class="tab" data-tab="time">Time</button>
+      </nav>
+
+      <section id="games-tab" class="tab-panel active">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Game Library</p>
+            <h3>12 games, one collection</h3>
+          </div>
+          <div class="difficulty-picker" aria-label="Difficulty">
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+          <div class="progress-panel">
+            <span>Unlocked</span>
+            <strong id="collection-progress">2 / 12</strong>
+            <div class="meter"><i id="collection-meter"></i></div>
+            <small id="next-unlock-copy">Next unlock: 15 Star Points</small>
+          </div>
+        </div>
+        <div id="game-grid" class="game-grid"></div>
+      </section>
+
+      <section id="challenge-tab" class="tab-panel">
+        <div class="mode-header">
+          <div>
+            <p class="eyebrow">Challenge Mode</p>
+            <h3>Twenty levels, steadily sharper.</h3>
+            <p>Rotate through all twelve games. Each completion advances the route and awards normal Star Points.</p>
+          </div>
+          <div class="difficulty-picker" aria-label="Difficulty">
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+          <button class="primary-btn" id="start-next-challenge">Start Next</button>
+        </div>
+        <div id="challenge-list" class="level-list"></div>
+      </section>
+
+      <section id="time-tab" class="tab-panel">
+        <div class="mode-header">
+          <div>
+            <p class="eyebrow">Time Challenge</p>
+            <h3>Ten minutes. Keep the clock alive.</h3>
+            <p>Pick any unlocked game. The clock starts at 10:00 and gains 2 seconds each time a tile is placed.</p>
+          </div>
+          <div class="difficulty-picker" aria-label="Difficulty">
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+          </div>
+          <button class="primary-btn" id="start-time-challenge">Start Clock</button>
+        </div>
+        <div class="timer-shell">
+          <div class="time-readout" id="time-readout">10:00</div>
+          <div class="time-actions">
+            <button class="secondary-btn" id="add-tile">+ Tile</button>
+            <button class="secondary-btn" id="pause-time">Pause</button>
+            <button class="secondary-btn" id="reset-time">Reset</button>
+          </div>
+          <p id="time-status">Choose a game below, start the clock, and play freely.</p>
+        </div>
+        <div id="time-game-grid" class="game-grid compact"></div>
+      </section>
+    </main>
+
+    <main id="play-view" class="view">
+      <section class="play-frame-shell">
+        <div class="play-toolbar">
+          <div>
+            <span id="play-context">Free Play</span>
+            <strong id="play-title">Number Squarez</strong>
+          </div>
+          <button class="secondary-btn" id="close-player">Menu</button>
+        </div>
+        <iframe id="game-frame" title="Number Squarez game" src="about:blank"></iframe>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=15"></script>
+</body>
+</html>
